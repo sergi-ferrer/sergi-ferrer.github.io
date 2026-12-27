@@ -34,9 +34,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 button { font: inherit; cursor: pointer; }
 .wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
 
-/* Languages: each text appears three times, classes "en", "es" and "ca" */
-html:not([lang="en"]) .en, html:not([lang="es"]) .es, html:not([lang="ca"]) .ca { display: none; }
-
 /* Menu */
 .bar { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); }
 .bar .wrap { height: var(--nav); display: flex; align-items: center; gap: 2rem; }
@@ -45,13 +42,16 @@ html:not([lang="en"]) .en, html:not([lang="es"]) .es, html:not([lang="ca"]) .ca 
 .bar nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1rem; padding: .4rem .85rem; border-radius: 99px; white-space: nowrap; }
 .bar nav a:hover { background: var(--foam); }
 .bar nav a[aria-current] { background: var(--deep); color: #fff; }
-.langs { display: flex; gap: .15rem; order: 1; }
-.langs button { border: 0; background: none; color: var(--soft); padding: .35rem .5rem; font-size: .9375rem; font-weight: 500; }
-.langs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
 
 /* Header image */
 .hero {
-  background: var(--deep) url(hero.jpg) 50% 45% / cover; color: #fff;
+  /* Photo by Derek Liang on Unsplash: https://unsplash.com/photos/G9gaKlXeVrw
+     To use your own photo: upload it as hero.jpg and replace the long address with url(hero.jpg) */
+  background-color: var(--deep);
+  background-image: linear-gradient(90deg, rgba(10, 48, 104, .55) 0%, rgba(10, 58, 110, .42) 38%, rgba(13, 52, 96, 0) 56%),
+    url("https://images.unsplash.com/photo-1495553912695-78160a6a3c74?fm=jpg&q=80&w=1948&rot=90&sat=-35");
+  background-size: 100% 100%, max(118%, 1300px) auto; background-position: 0 0, 0 62%; background-repeat: no-repeat;
+  color: #fff;
   height: 13rem; display: flex; align-items: flex-end; transition: height .35s ease;
 }
 .hero .wrap { padding-bottom: 2.25rem; }
@@ -64,7 +64,7 @@ html:not([lang="en"]) .en, html:not([lang="es"]) .es, html:not([lang="ca"]) .ca 
 /* Views: one section at a time */
 .js .view { display: none; }
 .js .view.on { display: block; }
-.view { padding: 4rem 0 5rem; }
+.view { padding: 4rem 0 5rem; scroll-margin-top: 60rem; }
 #about { padding: 0; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 5rem; align-items: start; padding-bottom: 5rem; }
 .intro > div { padding-top: 4rem; }
@@ -75,7 +75,7 @@ h2 { font: 750 1.75rem/1.2 var(--display); letter-spacing: -.015em; margin: 0 0 
 .recent ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
 .recent li { display: flex; flex-direction: column; }
 .recent .title { font-size: 1.1875rem; }
-.recent .cite { display: none; }
+.recent .abstract { display: none; }
 
 /* Lists */
 .block { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; }
@@ -94,8 +94,13 @@ a.title:hover { color: var(--sea); }
 .meta { display: block; color: var(--soft); margin-top: .35rem; line-height: 1.5; }
 .meta strong { color: var(--ink); font-weight: 600; }
 .meta a { color: inherit; }
-.cite { margin-top: .75rem; border: 1px solid var(--line); background: #fff; color: var(--sea); border-radius: 99px; padding: .25rem .9rem; font-size: .9375rem; font-weight: 500; }
-.cite:hover { border-color: var(--sea); }
+.abstract { margin-top: .6rem; }
+.abstract summary { display: inline-block; list-style: none; cursor: pointer; color: var(--sea); font-weight: 600; font-size: 1rem; }
+.abstract summary::-webkit-details-marker { display: none; }
+.abstract summary::before { content: "Abstract"; }
+.abstract[open] summary::before { content: "Hide abstract"; }
+.abstract summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.abstract p { margin: .75rem 0 0; padding: 1.1rem 1.35rem; background: var(--foam); border-radius: .75rem; font-size: 1rem; line-height: 1.6; }
 
 /* Contact */
 .contact { background: var(--deep); color: #fff; padding: 4.5rem 0 2rem; }
@@ -105,8 +110,9 @@ a.title:hover { color: var(--sea); }
 .contact h2 { margin-bottom: 1rem; }
 .mail { font: 700 clamp(1.375rem, 4vw, 2.5rem)/1.2 var(--display); letter-spacing: -.02em; }
 .contact address { font-style: normal; margin-top: 1rem; color: #cfdbe2; }
-.pdf { display: inline-block; background: var(--sand); color: var(--ink) !important; font-weight: 600; text-decoration: none; padding: .8rem 1.5rem; border-radius: 99px; }
-.pdf:hover { background: #fff; }
+.pdf { display: inline-block; background: var(--deep); color: #fff; font-weight: 600; text-decoration: none; padding: .8rem 1.5rem; border-radius: 99px; }
+.pdf:hover { background: var(--sea); }
+.cvframe { display: block; width: 100%; height: min(85vh, 70rem); min-height: 34rem; margin-top: 2rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--foam); }
 .foot { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .25); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: 1rem; }
 .foot span:first-child { margin-right: auto; }
 
@@ -114,10 +120,9 @@ a.title:hover { color: var(--sea); }
   :root { --nav: 6.5rem; }
   .wrap { width: calc(100% - 2.5rem); }
   .bar .wrap { flex-wrap: wrap; gap: 0; align-content: center; }
-  .langs { margin-right: -.5rem; order: 0; }
   .bar nav { width: calc(100% + 1.5rem); margin: .35rem -.75rem 0; overflow-x: auto; gap: 0; scrollbar-width: none; }
-  .bar nav a { font-size: .9375rem; padding: .35rem .5rem; }
-  .hero { height: 10rem; background-position: 36% 45%; }
+  .bar nav a { font-size: .9375rem; padding: .35rem .42rem; }
+  .hero { height: 10rem; background-size: 100% 100%, 1000px auto; }
   .hero .wrap { padding-bottom: 1.5rem; }
   [data-view="about"] .hero { height: 25rem; align-items: flex-start; }
   [data-view="about"] .hero .wrap { padding: 2.25rem 0 0; }
@@ -133,6 +138,7 @@ a.title:hover { color: var(--sea); }
   .contact .cols { grid-template-columns: 1fr; justify-items: start; }
 }
 @media (max-width: 36rem) {
+  .bar nav a { font-size: .875rem; padding: .35rem .36rem; }
   .list.dated li, .courses li { grid-template-columns: 1fr; gap: .15rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero { transition: none; } }
@@ -144,17 +150,13 @@ a.title:hover { color: var(--sea); }
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="#about">Sergi Ferrer</a>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
-      <button type="button" data-lang="ca" aria-pressed="false" aria-label="Català">CA</button>
-    </div>
     <nav aria-label="Main">
-      <a href="#about"><span class="en">About</span><span class="es" lang="es">Sobre mí</span><span class="ca" lang="ca">Sobre mi</span></a>
-      <a href="#research"><span class="en">Research</span><span class="es" lang="es">Investigación</span><span class="ca" lang="ca">Recerca</span></a>
-      <a href="#teaching"><span class="en">Teaching</span><span class="es" lang="es">Docencia</span><span class="ca" lang="ca">Docència</span></a>
-      <a href="#outreach"><span class="en">Outreach</span><span class="es" lang="es">Divulgación</span><span class="ca" lang="ca">Divulgació</span></a>
-      <a href="#contact"><span class="en">Contact</span><span class="es" lang="es">Contacto</span><span class="ca" lang="ca">Contacte</span></a>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#outreach">Outreach</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -162,7 +164,7 @@ a.title:hover { color: var(--sea); }
 <div class="hero">
   <div class="wrap">
     <h1 id="heading">Sergi<br>Ferrer</h1>
-    <p id="role"><span class="en">Assistant Professor of Political Science<br>Autonomous University of Barcelona</span><span class="es" lang="es">Profesor lector de Ciencia Política<br>Universitat Autònoma de Barcelona</span><span class="ca" lang="ca">Professor lector de Ciència Política<br>Universitat Autònoma de Barcelona</span></p>
+    <p id="role">Assistant Professor of Political Science<br>Autonomous University of Barcelona</p>
   </div>
 </div>
 
@@ -171,30 +173,18 @@ a.title:hover { color: var(--sea); }
 <!-- ============ ABOUT ============ -->
 <section class="view on" id="about">
   <div class="wrap intro">
-    <div class="en">
+    <div>
       <p class="lead">I study political behavior, democratic attitudes and electoral accountability, with a particular focus on causal identification and research methods.</p>
       <p>I am an Assistant Professor of Political Science at the <a href="https://www.uab.cat/">Autonomous University of Barcelona</a> (UAB). I am also a research fellow at the <a href="https://webs.uab.cat/grdec/">Democracy, Elections and Citizenship</a> (DEC) research group and in the ERC Starting Grant project <a href="https://demotradeoff.eu/">DEMOTRADEOFF</a>, which analyzes democratic trade-offs and how these might fuel political discontent.</p>
       <p>I completed a PhD in Political Science at the University of Barcelona in 2022. I have been a visiting researcher at the Quality of Government Institute, University of Gothenburg (Fall 2021), a visiting fellow at the Mannheim Center for European Social Research (MZES, May 2024), and Assistant Professor of Political Science at the <a href="https://www.uoc.edu/es">Open University of Catalonia</a> (UOC).</p>
       <p>My work has been published in <em>Comparative Political Studies</em>, the <em>European Journal of Political Research</em> and <em>Party Politics</em>, among others.</p>
-    </div>
-    <div class="es" lang="es">
-      <p class="lead">Estudio el comportamiento político, las actitudes hacia la democracia y la rendición de cuentas electoral, con especial atención a la identificación causal y los métodos de investigación.</p>
-      <p>Soy profesor lector de Ciencia Política en la <a href="https://www.uab.cat/">Universitat Autònoma de Barcelona</a> (UAB). También soy investigador del grupo <a href="https://webs.uab.cat/grdec/">Democracia, Elecciones y Ciudadanía</a> (DEC) y del proyecto ERC Starting Grant <a href="https://demotradeoff.eu/">DEMOTRADEOFF</a>, que analiza los <em>trade-offs</em> de la democracia y cómo pueden alimentar el descontento político.</p>
-      <p>Me doctoré en Ciencia Política en la Universitat de Barcelona en 2022. He sido investigador visitante en el Quality of Government Institute de la Universidad de Gotemburgo (otoño de 2021) y en el Mannheim Center for European Social Research (MZES, mayo de 2024), y profesor de Ciencia Política en la <a href="https://www.uoc.edu/es">Universitat Oberta de Catalunya</a> (UOC).</p>
-      <p>He publicado en <em>Comparative Political Studies</em>, <em>European Journal of Political Research</em> y <em>Party Politics</em>, entre otras revistas.</p>
-    </div>
-    <div class="ca" lang="ca">
-      <p class="lead">Estudio el comportament polític, les actituds envers la democràcia i el retiment de comptes electoral, amb una atenció especial a la identificació causal i els mètodes de recerca.</p>
-      <p>Soc professor lector de Ciència Política a la <a href="https://www.uab.cat/">Universitat Autònoma de Barcelona</a> (UAB). També soc investigador del grup <a href="https://webs.uab.cat/grdec/">Democràcia, Eleccions i Ciutadania</a> (DEC) i del projecte ERC Starting Grant <a href="https://demotradeoff.eu/">DEMOTRADEOFF</a>, que analitza els <em>trade-offs</em> de la democràcia i com poden alimentar el descontentament polític.</p>
-      <p>Em vaig doctorar en Ciència Política a la Universitat de Barcelona el 2022. He estat investigador visitant al Quality of Government Institute de la Universitat de Göteborg (tardor de 2021) i al Mannheim Center for European Social Research (MZES, maig de 2024), i professor de Ciència Política a la <a href="https://www.uoc.edu/">Universitat Oberta de Catalunya</a> (UOC).</p>
-      <p>He publicat a <em>Comparative Political Studies</em>, <em>European Journal of Political Research</em> i <em>Party Politics</em>, entre altres revistes.</p>
     </div>
     <img src="photo.jpg" alt="Sergi Ferrer" width="752" height="946">
   </div>
   <!-- This band fills itself with the first three journal articles -->
   <div class="recent" hidden>
     <div class="wrap">
-      <h2><span class="en">Recent work</span><span class="es" lang="es">Trabajo reciente</span><span class="ca" lang="ca">Treball recent</span></h2>
+      <h2>Recent work</h2>
       <ul id="recent"></ul>
     </div>
   </div>
@@ -204,23 +194,27 @@ a.title:hover { color: var(--sea); }
 <section class="view" id="research">
   <div class="wrap">
   <div class="block">
-    <h2><span class="en">Journal articles</span><span class="es" lang="es">Artículos</span><span class="ca" lang="ca">Articles</span></h2>
+    <h2>Journal articles</h2>
     <!-- TO ADD AN ARTICLE: copy one block from <li> to </li>, paste it first and edit it -->
     <ul class="list dated" id="articles">
       <li>
-        <span class="year">2025</span>
+        <span class="year">2026</span>
         <div>
           <a class="title" href="https://journals.sagepub.com/doi/10.1177/00104140251414013">Winners’ Restraint or Affective Majoritarianism? Elections, Polarization and Political Support</a>
-          <span class="meta">Tomic, D., <strong>Ferrer, S.</strong>, Prada, E., and Hernández, E. <em>Comparative Political Studies</em>, 1–35.</span>
-          <button class="cite" type="button"><span class="en">Copy citation</span><span class="es" lang="es">Copiar cita</span><span class="ca" lang="ca">Copia la citació</span></button>
+          <span class="meta">Tomic, D., <strong>Ferrer, S.</strong>, Prada, E., and Hernández, E. <em>Comparative Political Studies</em>, 59(14), 3227–3261.</span>
+          <details class="abstract"><summary aria-label="Abstract"></summary>
+            <p>Do election results change how much people value democracy itself, or only how satisfied they are with it? We compare those who backed the winning side with those who lost in 35 elections and add two quasi-experimental case studies. Winners are more satisfied with democracy than losers, above all where affective polarization is strong. When it comes to norms of restraint and consent, however, the gap between the two groups is small, even in very polarized settings.</p>
+          </details>
         </div>
       </li>
       <li>
         <span class="year">2025</span>
         <div>
           <a class="title" href="https://ejpr.onlinelibrary.wiley.com/doi/10.1111/1475-6765.70021">The Value of Liberal Democracy: Assessing Citizens’ Commitment to Democratic Principles</a>
-          <span class="meta"><strong>Ferrer, S.</strong>, Hernández, E., Prada, E., and Tomic, D. <em>European Journal of Political Research</em>, 1–21.</span>
-          <button class="cite" type="button"><span class="en">Copy citation</span><span class="es" lang="es">Copiar cita</span><span class="ca" lang="ca">Copia la citació</span></button>
+          <span class="meta"><strong>Ferrer, S.</strong>, Hernández, E., Prada, E., and Tomic, D. <em>European Journal of Political Research</em>, 64(4), 2018–2038.</span>
+          <details class="abstract"><summary aria-label="Abstract"></summary>
+            <p>Voters rarely accept losing free elections, but democratic backsliding usually targets other institutions first. In a conjoint experiment fielded in seven countries, we ask how much extra income people would need before giving up principles such as independent courts, free media or checks on the executive. Elections prove hard to trade away. Liberal principles are easier to give up, particularly if they are weakened one by one, which may explain why many citizens tolerate backsliding.</p>
+          </details>
         </div>
       </li>
       <li>
@@ -228,7 +222,9 @@ a.title:hover { color: var(--sea); }
         <div>
           <a class="title" href="https://journals.sagepub.com/doi/abs/10.1177/13540688211052450">Opposition fragmentation facilitates electoral accountability: Evidence from a survey experiment</a>
           <span class="meta"><strong>Ferrer, S.</strong> <em>Party Politics</em>, 29(1), 112–124.</span>
-          <button class="cite" type="button"><span class="en">Copy citation</span><span class="es" lang="es">Copiar cita</span><span class="ca" lang="ca">Copia la citació</span></button>
+          <details class="abstract"><summary aria-label="Abstract"></summary>
+            <p>Are governments easier to punish when voters face many opposition parties or only a few strong ones? More parties make it likelier that voters find one close to their own views, yet each has less chance of replacing the government. I use an original survey experiment to weigh these two forces, separating ideological from pragmatic voters. A fragmented opposition strengthens accountability, mostly among ideological voters, because they gain more from proximity than they lose in viability.</p>
+          </details>
         </div>
       </li>
       <li>
@@ -236,55 +232,57 @@ a.title:hover { color: var(--sea); }
         <div>
           <a class="title" href="https://www.tandfonline.com/doi/abs/10.1080/03003930.2019.1583560">Responsibility attribution for corruption scandals</a>
           <span class="meta"><strong>Ferrer, S.</strong> <em>Local Government Studies</em>, 46(1), 22–43.</span>
-          <button class="cite" type="button"><span class="en">Copy citation</span><span class="es" lang="es">Copiar cita</span><span class="ca" lang="ca">Copia la citació</span></button>
+          <details class="abstract"><summary aria-label="Abstract"></summary>
+            <p>Studies of corruption voting tend to assume that every kind of government is punished alike. Using the 2011 Spanish local elections, I examine whether blame depends on who shares power. Taken as a whole, corruption costs single-party majorities no more than coalition or minority governments. The difference appears with corruption that harms local welfare: the mayor’s party loses votes when it governs alone with a majority, but not when it relies on the support of others.</p>
+          </details>
         </div>
       </li>
     </ul>
   </div>
   <div class="block">
-    <h2><span class="en">Working papers</span><span class="es" lang="es">Documentos de trabajo</span><span class="ca" lang="ca">Documents de treball</span></h2>
+    <h2>Working papers</h2>
     <ul class="list">
       <li>
         <a class="title" href="https://osf.io/egbf3/">The political consequences of polarization: Quasi-experimental evidence from runoff elections</a>
       </li>
       <li>
         <span class="title">Volatile and Conditional Democrats: Citizens’ Commitment to Democratic Principles</span>
-        <span class="meta"><span class="en">With Damjan Tomic, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> and Enrique Prada. Draft available upon request.</span><span class="es" lang="es">Con Damjan Tomic, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> y Enrique Prada. Borrador disponible bajo petición.</span><span class="ca" lang="ca">Amb Damjan Tomic, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> i Enrique Prada. Esborrany disponible amb sol·licitud prèvia.</span></span>
+        <span class="meta">With Damjan Tomic, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> and Enrique Prada. Draft available upon request.</span>
       </li>
       <li>
         <span class="title">A Delicate Balance: Citizens’ Selfish Views on the Equilibrium between Popular Sovereignty and the Rule of Law in Advanced Democracies</span>
-        <span class="meta"><span class="en">With <a href="https://enriquehernandez.eu/">Enrique Hernández</a>, Damjan Tomic and Enrique Prada.</span><span class="es" lang="es">Con <a href="https://enriquehernandez.eu/">Enrique Hernández</a>, Damjan Tomic y Enrique Prada.</span><span class="ca" lang="ca">Amb <a href="https://enriquehernandez.eu/">Enrique Hernández</a>, Damjan Tomic i Enrique Prada.</span></span>
+        <span class="meta">With <a href="https://enriquehernandez.eu/">Enrique Hernández</a>, Damjan Tomic and Enrique Prada.</span>
       </li>
       <li>
         <span class="title">The Boundaries of Dissent: Understanding Public Willingness to Curtail the Right to Protest</span>
-        <span class="meta"><span class="en">With Enrique Prada, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> and Damjan Tomic.</span><span class="es" lang="es">Con Enrique Prada, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> y Damjan Tomic.</span><span class="ca" lang="ca">Amb Enrique Prada, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> i Damjan Tomic.</span></span>
+        <span class="meta">With Enrique Prada, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> and Damjan Tomic.</span>
       </li>
     </ul>
   </div>
   <div class="block">
-    <h2><span class="en">Ongoing research</span><span class="es" lang="es">Investigación en curso</span><span class="ca" lang="ca">Recerca en curs</span></h2>
+    <h2>Ongoing research</h2>
     <ul class="list">
       <li>
         <span class="title">Citizens at the crossroads: Unveiling preferences for Responsiveness and Responsibility through observational and experimental data</span>
-        <span class="meta"><span class="en">With <a href="https://enriquehernandez.eu/">Enrique Hernández</a> and Roberto Pannico.</span><span class="es" lang="es">Con <a href="https://enriquehernandez.eu/">Enrique Hernández</a> y Roberto Pannico.</span><span class="ca" lang="ca">Amb <a href="https://enriquehernandez.eu/">Enrique Hernández</a> i Roberto Pannico.</span></span>
+        <span class="meta">With <a href="https://enriquehernandez.eu/">Enrique Hernández</a> and Roberto Pannico.</span>
       </li>
       <li>
         <span class="title">The Party is Over: Exploring Public Support for Militant Democracy and Party Bans</span>
-        <span class="meta"><span class="en">With Enrique Prada and <a href="https://enriquehernandez.eu/">Enrique Hernández</a>.</span><span class="es" lang="es">Con Enrique Prada y <a href="https://enriquehernandez.eu/">Enrique Hernández</a>.</span><span class="ca" lang="ca">Amb Enrique Prada i <a href="https://enriquehernandez.eu/">Enrique Hernández</a>.</span></span>
+        <span class="meta">With Enrique Prada and <a href="https://enriquehernandez.eu/">Enrique Hernández</a>.</span>
       </li>
     </ul>
   </div>
   <div class="block">
-    <h2><span class="en">Dissertation</span><span class="es" lang="es">Tesis doctoral</span><span class="ca" lang="ca">Tesi doctoral</span></h2>
+    <h2>Dissertation</h2>
     <ul class="list">
       <li>
         <a class="title" href="https://www.tesisenred.net/handle/10803/687218">How Changing Party Systems Shape the Functioning of Democracy</a>
-        <span class="meta"><span class="en">PhD thesis, University of Barcelona, 2022. Supervisors: <a href="https://www.falcogimeno.com/">Albert Falcó-Gimeno</a> and <a href="http://www.ub.edu/polexp/jordi-munoz/">Jordi Muñoz</a>.</span><span class="es" lang="es">Tesis doctoral, Universitat de Barcelona, 2022. Directores: <a href="https://www.falcogimeno.com/">Albert Falcó-Gimeno</a> y <a href="http://www.ub.edu/polexp/jordi-munoz/">Jordi Muñoz</a>.</span><span class="ca" lang="ca">Tesi doctoral, Universitat de Barcelona, 2022. Directors: <a href="https://www.falcogimeno.com/">Albert Falcó-Gimeno</a> i <a href="http://www.ub.edu/polexp/jordi-munoz/">Jordi Muñoz</a>.</span></span>
+        <span class="meta">PhD thesis, University of Barcelona, 2022. Supervisors: <a href="https://www.falcogimeno.com/">Albert Falcó-Gimeno</a> and <a href="http://www.ub.edu/polexp/jordi-munoz/">Jordi Muñoz</a>.</span>
       </li>
     </ul>
   </div>
   <div class="block">
-    <h2><span class="en">Book review</span><span class="es" lang="es">Reseña</span><span class="ca" lang="ca">Ressenya</span></h2>
+    <h2>Book review</h2>
     <ul class="list">
       <li>
         <a class="title" href="https://intellectdiscover.com/content/journals/10.1386/ijis.31.2.133_5">Why Minority Governments Work: Multilevel Territorial Politics in Spain, by Bonnie N. Field (2016)</a>
@@ -299,32 +297,32 @@ a.title:hover { color: var(--sea); }
 <section class="view" id="teaching">
   <div class="wrap">
   <div class="block">
-    <h2><span class="en">Autonomous University of Barcelona</span><span class="es" lang="es">Universitat Autònoma de Barcelona</span><span class="ca" lang="ca">Universitat Autònoma de Barcelona</span></h2>
+    <h2>Autonomous University of Barcelona</h2>
     <ul class="list courses">
-      <li><div><span class="title">Opinion and Electoral Studies</span><span class="meta">MA in Applied Social Research Techniques</span></div><span class="when"><span class="en">Since Fall 2022</span><span class="es" lang="es">Desde otoño de 2022</span><span class="ca" lang="ca">Des de la tardor de 2022</span></span></li>
+      <li><div><span class="title">Opinion and Electoral Studies</span><span class="meta">MA in Applied Social Research Techniques</span></div><span class="when">Since Fall 2022</span></li>
     </ul>
   </div>
   <div class="block">
-    <h2><span class="en">Open University of Catalonia</span><span class="es" lang="es">Universitat Oberta de Catalunya</span><span class="ca" lang="ca">Universitat Oberta de Catalunya</span></h2>
+    <h2>Open University of Catalonia</h2>
     <ul class="list courses">
-      <li><div><span class="title">Politics &amp; Society</span><span class="meta">BAs in Political and Administrative Sciences, Law, Sociology and Criminology</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
-      <li><div><span class="title">Data Analysis</span><span class="meta">BA in International Relations</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
-      <li><div><span class="title">Research Design in International Relations</span><span class="meta">BA in International Relations</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
-      <li><div><span class="title">Statistical and Causal Inference</span><span class="meta">MA in Political Analysis and Governance</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
-      <li><div><span class="title">Data Visualization and Analysis</span><span class="meta">MA in Political Analysis and Governance</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
-      <li><div><span class="title">Comparative Politics (I)</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Spring 2025</span><span class="es" lang="es">Primavera de 2025</span><span class="ca" lang="ca">Primavera de 2025</span></span></li>
-      <li><div><span class="title">Master thesis supervision (x3)</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Since Fall 2024</span><span class="es" lang="es">Desde otoño de 2024</span><span class="ca" lang="ca">Des de la tardor de 2024</span></span></li>
-      <li><div><span class="title">Political Parties and Interest Groups</span><span class="meta">BA in Political and Administrative Sciences</span></div><span class="when"><span class="en">Fall 2024</span><span class="es" lang="es">Otoño de 2024</span><span class="ca" lang="ca">Tardor de 2024</span></span></li>
-      <li><div><span class="title">Institutions and Political Processes in Spain</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Fall 2024</span><span class="es" lang="es">Otoño de 2024</span><span class="ca" lang="ca">Tardor de 2024</span></span></li>
-      <li><div><span class="title">Comparative Politics (II)</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Fall 2024</span><span class="es" lang="es">Otoño de 2024</span><span class="ca" lang="ca">Tardor de 2024</span></span></li>
-      <li><div><span class="title">Quantitative Analysis Techniques</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Fall 2024</span><span class="es" lang="es">Otoño de 2024</span><span class="ca" lang="ca">Tardor de 2024</span></span></li>
+      <li><div><span class="title">Politics &amp; Society</span><span class="meta">BAs in Political and Administrative Sciences, Law, Sociology and Criminology</span></div><span class="when">Since Fall 2025</span></li>
+      <li><div><span class="title">Data Analysis</span><span class="meta">BA in International Relations</span></div><span class="when">Since Fall 2025</span></li>
+      <li><div><span class="title">Research Design in International Relations</span><span class="meta">BA in International Relations</span></div><span class="when">Since Fall 2025</span></li>
+      <li><div><span class="title">Statistical and Causal Inference</span><span class="meta">MA in Political Analysis and Governance</span></div><span class="when">Since Fall 2025</span></li>
+      <li><div><span class="title">Data Visualization and Analysis</span><span class="meta">MA in Political Analysis and Governance</span></div><span class="when">Since Fall 2025</span></li>
+      <li><div><span class="title">Comparative Politics (I)</span><span class="meta">MA in Political Analysis</span></div><span class="when">Spring 2025</span></li>
+      <li><div><span class="title">Master thesis supervision (x3)</span><span class="meta">MA in Political Analysis</span></div><span class="when">Since Fall 2024</span></li>
+      <li><div><span class="title">Political Parties and Interest Groups</span><span class="meta">BA in Political and Administrative Sciences</span></div><span class="when">Fall 2024</span></li>
+      <li><div><span class="title">Institutions and Political Processes in Spain</span><span class="meta">MA in Political Analysis</span></div><span class="when">Fall 2024</span></li>
+      <li><div><span class="title">Comparative Politics (II)</span><span class="meta">MA in Political Analysis</span></div><span class="when">Fall 2024</span></li>
+      <li><div><span class="title">Quantitative Analysis Techniques</span><span class="meta">MA in Political Analysis</span></div><span class="when">Fall 2024</span></li>
     </ul>
   </div>
   <div class="block">
-    <h2><span class="en">University of Barcelona</span><span class="es" lang="es">Universitat de Barcelona</span><span class="ca" lang="ca">Universitat de Barcelona</span></h2>
+    <h2>University of Barcelona</h2>
     <ul class="list courses">
-      <li><div><span class="title">Regression V: Non-linear models</span><span class="meta">Postgraduate course on Data Analysis for Political Analysis and Public Management</span></div><span class="when"><span class="en">Spring 2023</span><span class="es" lang="es">Primavera de 2023</span><span class="ca" lang="ca">Primavera de 2023</span></span></li>
-      <li><div><span class="title">Electoral Analysis</span><span class="meta">BA in Political and Administrative Sciences</span></div><span class="when"><span class="en">Spring 2020–2022</span><span class="es" lang="es">Primavera de 2020–2022</span><span class="ca" lang="ca">Primavera de 2020–2022</span></span></li>
+      <li><div><span class="title">Regression V: Non-linear models</span><span class="meta">Postgraduate course on Data Analysis for Political Analysis and Public Management</span></div><span class="when">Spring 2023</span></li>
+      <li><div><span class="title">Electoral Analysis</span><span class="meta">BA in Political and Administrative Sciences</span></div><span class="when">Spring 2020–2022</span></li>
     </ul>
   </div>
   </div>
@@ -334,7 +332,7 @@ a.title:hover { color: var(--sea); }
 <section class="view" id="outreach">
   <div class="wrap">
   <div class="block">
-    <h2><span class="en">Blogs and media</span><span class="es" lang="es">Blogs y medios</span><span class="ca" lang="ca">Blogs i mitjans</span></h2>
+    <h2>Blogs and media</h2>
     <ul class="list dated" id="pieces">
       <li>
         <span class="year">2026</span>
@@ -354,7 +352,7 @@ a.title:hover { color: var(--sea); }
         <span class="year">2025</span>
         <div>
           <a class="title" lang="es" href="https://blogs.uoc.edu/edcp/es/ganadores-perdedores-elecciones-riesgo-democracia/">Ganadores y perdedores de las elecciones: ¿pueden suponer un riesgo para la democracia?</a>
-          <span class="meta"><span class="en">Law and Political Science Blog, Open University of Catalonia</span><span class="es" lang="es">Blog de Derecho y Ciencia Política, Universitat Oberta de Catalunya</span><span class="ca" lang="ca">Blog de Dret i Ciència Política, Universitat Oberta de Catalunya</span></span>
+          <span class="meta">Law and Political Science Blog, Open University of Catalonia</span>
         </div>
       </li>
       <li>
@@ -376,6 +374,15 @@ a.title:hover { color: var(--sea); }
   </div>
 </section>
 
+<!-- ============ CV ============ -->
+<!-- To update the CV: in Google Drive, right-click the PDF, "Manage versions", and upload the new one. The links below stay the same. -->
+<section class="view" id="cv">
+  <div class="wrap">
+    <a class="pdf" href="https://drive.google.com/file/d/1Qg4JwLA2kkcfK7DWGcnSQhGNLJsy8Yw-/view?usp=sharing" target="_blank" rel="noopener">Open CV in a new tab</a>
+    <iframe class="cvframe" src="https://drive.google.com/file/d/1Qg4JwLA2kkcfK7DWGcnSQhGNLJsy8Yw-/preview" title="CV of Sergi Ferrer (PDF)" loading="lazy"></iframe>
+  </div>
+</section>
+
 </main>
 
 <!-- ============ CONTACT ============ -->
@@ -383,16 +390,14 @@ a.title:hover { color: var(--sea); }
   <div class="wrap">
     <div class="cols">
       <div>
-        <h2><span class="en">Contact</span><span class="es" lang="es">Contacto</span><span class="ca" lang="ca">Contacte</span></h2>
+        <h2>Contact</h2>
         <a class="mail" href="mailto:sergi.ferrer.juan@uab.cat">sergi.ferrer.juan@uab.cat</a>
-        <!-- Add your UAB office here, in the three languages -->
-        <address><span class="en">Autonomous University of Barcelona</span><span class="es" lang="es">Universitat Autònoma de Barcelona</span><span class="ca" lang="ca">Universitat Autònoma de Barcelona</span></address>
+        <!-- Add your UAB office here -->
+        <address>Autonomous University of Barcelona</address>
       </div>
-      <!-- To host the PDF here: upload cv.pdf to the repository and use href="cv.pdf" -->
-      <a class="pdf" href="https://drive.google.com/file/d/1Qg4JwLA2kkcfK7DWGcnSQhGNLJsy8Yw-/view?usp=sharing"><span class="en">Open my CV (PDF)</span><span class="es" lang="es">Ver mi CV (PDF)</span><span class="ca" lang="ca">Obre el meu CV (PDF)</span></a>
     </div>
     <div class="foot">
-      <span>© Sergi Ferrer</span>
+      <span>© Sergi Ferrer. Photo: <a href="https://unsplash.com/photos/G9gaKlXeVrw">Derek Liang</a></span>
       <a href="https://scholar.google.es/citations?user=WBlaMsYAAAAJ">Google Scholar</a>
       <a href="https://orcid.org/0000-0002-8387-2060">ORCID</a>
       <a href="https://www.researchgate.net/profile/Sergi-Ferrer-4">ResearchGate</a>
@@ -406,7 +411,7 @@ a.title:hover { color: var(--sea); }
 (function () {
   var root = document.documentElement, body = document.body;
   root.classList.add('js');
-  var views = ['about', 'research', 'teaching', 'outreach'];
+  var views = ['about', 'research', 'teaching', 'outreach', 'cv'];
   var heading = document.getElementById('heading'), role = document.getElementById('role');
   var home = heading.innerHTML;
   var links = [].slice.call(document.querySelectorAll('.bar nav a'));
@@ -437,44 +442,11 @@ a.title:hover { color: var(--sea); }
     });
   });
 
-  /* Languages */
-  var buttons = [].slice.call(document.querySelectorAll('.langs button'));
-  function setLang(l) {
-    root.lang = l;
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
-  }
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var l = b.getAttribute('data-lang'); setLang(l);
-      try { localStorage.setItem('lang', l); } catch (e) {}
-    });
-  });
-  try { var saved = localStorage.getItem('lang'); if (saved === 'es' || saved === 'ca') setLang(saved); } catch (e) {}
-
   /* Recent work: the first three journal articles */
   var recent = document.getElementById('recent');
   [].slice.call(document.querySelectorAll('#articles li')).slice(0, 3)
     .forEach(function (li) { recent.appendChild(li.cloneNode(true)); });
   document.querySelector('.recent').hidden = false;
-
-  /* Copy citation */
-  document.querySelectorAll('#articles .cite').forEach(function (b) {
-    var label = b.innerHTML;
-    b.addEventListener('click', function () {
-      var li = b.closest('li'), t = li.querySelector('.title'), m = li.querySelector('.meta');
-      var journal = m.querySelector('em'), text = m.textContent.trim();
-      var at = text.indexOf(journal.textContent);
-      var cite = text.slice(0, at).trim() + ' (' + li.querySelector('.year').textContent + '). ' +
-        t.textContent + (/[?!.]$/.test(t.textContent) ? ' ' : '. ') + text.slice(at) + ' ' + t.href;
-      function done(ok) {
-        var msg = { en: ['Citation copied', 'Could not copy'], es: ['Cita copiada', 'No se pudo copiar'], ca: ['Citació copiada', 'No s’ha pogut copiar'] };
-        b.textContent = msg[root.lang][ok ? 0 : 1];
-        setTimeout(function () { b.innerHTML = label; }, 1800);
-      }
-      if (navigator.clipboard) navigator.clipboard.writeText(cite).then(function () { done(true); }, function () { done(false); });
-      else done(false);
-    });
-  });
 
   show(location.hash.slice(1), false);
   if (location.hash === '#contact') route();

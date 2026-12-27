@@ -6,7 +6,7 @@
 <title>Page not found | Sergi Ferrer</title>
 <script>
 /* Sends links to the old site (/research, /teaching...) to the matching section */
-var old = { 'about-me': 'about', research: 'research', teaching: 'teaching', cv: 'contact', outreach: 'outreach', contact: 'contact' };
+var old = { 'about-me': 'about', research: 'research', teaching: 'teaching', cv: 'cv', outreach: 'outreach', contact: 'contact' };
 var page = location.pathname.replace(/\/+$/, '').split('/').pop();
 if (old[page]) location.replace('/#' + old[page]);
 </script>
