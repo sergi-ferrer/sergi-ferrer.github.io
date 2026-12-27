@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Sergi Ferrer</title>
+<script>
+/* Sends links to the old site (/research, /teaching...) to the matching section */
+var old = { 'about-me': 'about', research: 'research', teaching: 'teaching', cv: 'contact', outreach: 'outreach', contact: 'contact' };
+var page = location.pathname.replace(/\/+$/, '').split('/').pop();
+if (old[page]) location.replace('/#' + old[page]);
+</script>
+<style>body{font:1.125rem/1.6 Arial,sans-serif;margin:15vh auto;max-width:32rem;padding:0 1.25rem;color:#16202e}a{color:#0f5079}</style>
+</head>
+<body>
+<h1>This page does not exist</h1>
+<p>It may have moved. <a href="/">Go to Sergi Ferrer’s home page</a>.</p>
+</body>
+</html>

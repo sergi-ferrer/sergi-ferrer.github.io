@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergi Ferrer | Political Science, UAB</title>
+<meta name="description" content="Sergi Ferrer, Assistant Professor of Political Science at the Autonomous University of Barcelona. Political behavior, democratic attitudes and electoral accountability.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d3451'/%3E%3Cpath d='M19 0q-8 10-1 17t-4 15h12a6 6 0 0 0 6-6V6a6 6 0 0 0-6-6z' fill='%23eadfd0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/red-hat-display@6.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/red-hat-text@6.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/red-hat-text@6.0.0/wght-italic.css">
+<style>
+/* COLORS: change them here and the whole site follows */
+:root {
+  --deep: #0d3451;    /* deep sea: contact band, buttons */
+  --sea: #0f5079;     /* links */
+  --foam: #e9f1f3;    /* light bands */
+  --sand: #eadfd0;    /* small accents */
+  --ink: #17222d;     /* text */
+  --soft: #56616c;    /* secondary text */
+  --line: #d5dde2;
+  --display: "Red Hat Display Variable", "Red Hat Display", Arial, sans-serif;
+  --text: "Red Hat Text Variable", "Red Hat Text", Arial, sans-serif;
+  --nav: 4.25rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav); }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.65 var(--text); }
+a { color: var(--sea); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; border-radius: 4px; }
+p { margin: 0 0 1.1em; }
+ul { list-style: none; margin: 0; padding: 0; }
+button { font: inherit; cursor: pointer; }
+.wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+
+/* Languages: each text appears three times, classes "en", "es" and "ca" */
+html:not([lang="en"]) .en, html:not([lang="es"]) .es, html:not([lang="ca"]) .ca { display: none; }
+
+/* Menu */
+.bar { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); }
+.bar .wrap { height: var(--nav); display: flex; align-items: center; gap: 2rem; }
+.brand { font: 750 1.1875rem var(--display); color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
+.bar nav { display: flex; gap: .25rem; }
+.bar nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1rem; padding: .4rem .85rem; border-radius: 99px; white-space: nowrap; }
+.bar nav a:hover { background: var(--foam); }
+.bar nav a[aria-current] { background: var(--deep); color: #fff; }
+.langs { display: flex; gap: .15rem; order: 1; }
+.langs button { border: 0; background: none; color: var(--soft); padding: .35rem .5rem; font-size: .9375rem; font-weight: 500; }
+.langs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+
+/* Header image */
+.hero {
+  background: var(--deep) url(hero.jpg) 50% 45% / cover; color: #fff;
+  height: 13rem; display: flex; align-items: flex-end; transition: height .35s ease;
+}
+.hero .wrap { padding-bottom: 2.25rem; }
+.hero h1 { margin: 0; font: 800 clamp(2.5rem, 5vw, 3.5rem)/1 var(--display); letter-spacing: -.03em; }
+.hero p { margin: 1.1rem 0 0; font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
+[data-view="about"] .hero { height: clamp(26rem, 62vh, 36rem); }
+[data-view="about"] .hero .wrap { padding-bottom: 4.5rem; }
+[data-view="about"] .hero h1 { font-size: clamp(3.5rem, 9vw, 7rem); line-height: .92; }
+
+/* Views: one section at a time */
+.js .view { display: none; }
+.js .view.on { display: block; }
+.view { padding: 4rem 0 5rem; }
+#about { padding: 0; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 5rem; align-items: start; padding-bottom: 5rem; }
+.intro > div { padding-top: 4rem; }
+.intro img { width: 100%; height: auto; display: block; border-radius: 1.25rem; margin-top: -11rem; position: relative; }
+.lead { font: 600 1.75rem/1.35 var(--display); letter-spacing: -.012em; margin-bottom: 1.1em; }
+.recent { background: var(--foam); padding: 4rem 0 4.5rem; }
+h2 { font: 750 1.75rem/1.2 var(--display); letter-spacing: -.015em; margin: 0 0 1.5rem; }
+.recent ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
+.recent li { display: flex; flex-direction: column; }
+.recent .title { font-size: 1.1875rem; }
+.recent .cite { display: none; }
+
+/* Lists */
+.block { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; }
+.block + .block { margin-top: 4rem; }
+.block h2 { font-size: 1.375rem; margin: 0; position: sticky; top: calc(var(--nav) + 1.5rem); align-self: start; }
+.list li { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; padding-top: 0; }
+.list.dated li, .courses li { display: grid; gap: 1.5rem; }
+.list.dated li { grid-template-columns: 3.5rem minmax(0, 1fr); }
+.courses li { grid-template-columns: minmax(0, 1fr) 13rem; padding: 1rem 0; }
+.year, .when { color: var(--soft); font-variant-numeric: tabular-nums; }
+.title { display: block; font: 650 1.25rem/1.35 var(--display); text-wrap: pretty; }
+.courses .title { font-size: 1.125rem; }
+a.title { color: var(--ink); text-decoration-color: var(--sea); }
+a.title:hover { color: var(--sea); }
+.meta { display: block; color: var(--soft); margin-top: .35rem; line-height: 1.5; }
+.meta strong { color: var(--ink); font-weight: 600; }
+.meta a { color: inherit; }
+.cite { margin-top: .75rem; border: 1px solid var(--line); background: #fff; color: var(--sea); border-radius: 99px; padding: .25rem .9rem; font-size: .9375rem; font-weight: 500; }
+.cite:hover { border-color: var(--sea); }
+
+/* Contact */
+.contact { background: var(--deep); color: #fff; padding: 4.5rem 0 2rem; }
+.contact a { color: #fff; }
+.contact :focus-visible, .hero :focus-visible { outline-color: #fff; }
+.contact .cols { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem 5rem; align-items: end; }
+.contact h2 { margin-bottom: 1rem; }
+.mail { font: 700 clamp(1.375rem, 4vw, 2.5rem)/1.2 var(--display); letter-spacing: -.02em; }
+.contact address { font-style: normal; margin-top: 1rem; color: #cfdbe2; }
+.pdf { display: inline-block; background: var(--sand); color: var(--ink) !important; font-weight: 600; text-decoration: none; padding: .8rem 1.5rem; border-radius: 99px; }
+.pdf:hover { background: #fff; }
+.foot { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .25); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: 1rem; }
+.foot span:first-child { margin-right: auto; }
+
+@media (max-width: 56rem) {
+  :root { --nav: 6.5rem; }
+  .wrap { width: calc(100% - 2.5rem); }
+  .bar .wrap { flex-wrap: wrap; gap: 0; align-content: center; }
+  .langs { margin-right: -.5rem; order: 0; }
+  .bar nav { width: calc(100% + 1.5rem); margin: .35rem -.75rem 0; overflow-x: auto; gap: 0; scrollbar-width: none; }
+  .bar nav a { font-size: .9375rem; padding: .35rem .5rem; }
+  .hero { height: 10rem; background-position: 36% 45%; }
+  .hero .wrap { padding-bottom: 1.5rem; }
+  [data-view="about"] .hero { height: 25rem; align-items: flex-start; }
+  [data-view="about"] .hero .wrap { padding: 2.25rem 0 0; }
+  .hero p { font-size: 1.125rem; }
+  .intro { display: flex; flex-direction: column-reverse; gap: 2rem; padding-bottom: 3.5rem; }
+  .intro > div { padding: 0; }
+  .intro img { width: 13rem; margin-top: -8rem; }
+  .lead { font-size: 1.4375rem; }
+  .view { padding: 2.5rem 0 3.5rem; }
+  .recent ul { grid-template-columns: 1fr; gap: 2rem; }
+  .block { grid-template-columns: 1fr; gap: 1.25rem; }
+  .block h2 { position: static; }
+  .contact .cols { grid-template-columns: 1fr; justify-items: start; }
+}
+@media (max-width: 36rem) {
+  .list.dated li, .courses li { grid-template-columns: 1fr; gap: .15rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero { transition: none; } }
+</style>
+</head>
+<body data-view="about">
+
+<!-- ============ MENU ============ -->
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#about">Sergi Ferrer</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      <button type="button" data-lang="ca" aria-pressed="false" aria-label="Català">CA</button>
+    </div>
+    <nav aria-label="Main">
+      <a href="#about"><span class="en">About</span><span class="es" lang="es">Sobre mí</span><span class="ca" lang="ca">Sobre mi</span></a>
+      <a href="#research"><span class="en">Research</span><span class="es" lang="es">Investigación</span><span class="ca" lang="ca">Recerca</span></a>
+      <a href="#teaching"><span class="en">Teaching</span><span class="es" lang="es">Docencia</span><span class="ca" lang="ca">Docència</span></a>
+      <a href="#outreach"><span class="en">Outreach</span><span class="es" lang="es">Divulgación</span><span class="ca" lang="ca">Divulgació</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="es" lang="es">Contacto</span><span class="ca" lang="ca">Contacte</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1 id="heading">Sergi<br>Ferrer</h1>
+    <p id="role"><span class="en">Assistant Professor of Political Science<br>Autonomous University of Barcelona</span><span class="es" lang="es">Profesor lector de Ciencia Política<br>Universitat Autònoma de Barcelona</span><span class="ca" lang="ca">Professor lector de Ciència Política<br>Universitat Autònoma de Barcelona</span></p>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ ABOUT ============ -->
+<section class="view on" id="about">
+  <div class="wrap intro">
+    <div class="en">
+      <p class="lead">I study political behavior, democratic attitudes and electoral accountability, with a particular focus on causal identification and research methods.</p>
+      <p>I am an Assistant Professor of Political Science at the <a href="https://www.uab.cat/">Autonomous University of Barcelona</a> (UAB). I am also a research fellow at the <a href="https://webs.uab.cat/grdec/">Democracy, Elections and Citizenship</a> (DEC) research group and in the ERC Starting Grant project <a href="https://demotradeoff.eu/">DEMOTRADEOFF</a>, which analyzes democratic trade-offs and how these might fuel political discontent.</p>
+      <p>I completed a PhD in Political Science at the University of Barcelona in 2022. I have been a visiting researcher at the Quality of Government Institute, University of Gothenburg (Fall 2021), a visiting fellow at the Mannheim Center for European Social Research (MZES, May 2024), and Assistant Professor of Political Science at the <a href="https://www.uoc.edu/es">Open University of Catalonia</a> (UOC).</p>
+      <p>My work has been published in <em>Comparative Political Studies</em>, the <em>European Journal of Political Research</em> and <em>Party Politics</em>, among others.</p>
+    </div>
+    <div class="es" lang="es">
+      <p class="lead">Estudio el comportamiento político, las actitudes hacia la democracia y la rendición de cuentas electoral, con especial atención a la identificación causal y los métodos de investigación.</p>
+      <p>Soy profesor lector de Ciencia Política en la <a href="https://www.uab.cat/">Universitat Autònoma de Barcelona</a> (UAB). También soy investigador del grupo <a href="https://webs.uab.cat/grdec/">Democracia, Elecciones y Ciudadanía</a> (DEC) y del proyecto ERC Starting Grant <a href="https://demotradeoff.eu/">DEMOTRADEOFF</a>, que analiza los <em>trade-offs</em> de la democracia y cómo pueden alimentar el descontento político.</p>
+      <p>Me doctoré en Ciencia Política en la Universitat de Barcelona en 2022. He sido investigador visitante en el Quality of Government Institute de la Universidad de Gotemburgo (otoño de 2021) y en el Mannheim Center for European Social Research (MZES, mayo de 2024), y profesor de Ciencia Política en la <a href="https://www.uoc.edu/es">Universitat Oberta de Catalunya</a> (UOC).</p>
+      <p>He publicado en <em>Comparative Political Studies</em>, <em>European Journal of Political Research</em> y <em>Party Politics</em>, entre otras revistas.</p>
+    </div>
+    <div class="ca" lang="ca">
+      <p class="lead">Estudio el comportament polític, les actituds envers la democràcia i el retiment de comptes electoral, amb una atenció especial a la identificació causal i els mètodes de recerca.</p>
+      <p>Soc professor lector de Ciència Política a la <a href="https://www.uab.cat/">Universitat Autònoma de Barcelona</a> (UAB). També soc investigador del grup <a href="https://webs.uab.cat/grdec/">Democràcia, Eleccions i Ciutadania</a> (DEC) i del projecte ERC Starting Grant <a href="https://demotradeoff.eu/">DEMOTRADEOFF</a>, que analitza els <em>trade-offs</em> de la democràcia i com poden alimentar el descontentament polític.</p>
+      <p>Em vaig doctorar en Ciència Política a la Universitat de Barcelona el 2022. He estat investigador visitant al Quality of Government Institute de la Universitat de Göteborg (tardor de 2021) i al Mannheim Center for European Social Research (MZES, maig de 2024), i professor de Ciència Política a la <a href="https://www.uoc.edu/">Universitat Oberta de Catalunya</a> (UOC).</p>
+      <p>He publicat a <em>Comparative Political Studies</em>, <em>European Journal of Political Research</em> i <em>Party Politics</em>, entre altres revistes.</p>
+    </div>
+    <img src="photo.jpg" alt="Sergi Ferrer" width="752" height="946">
+  </div>
+  <!-- This band fills itself with the first three journal articles -->
+  <div class="recent" hidden>
+    <div class="wrap">
+      <h2><span class="en">Recent work</span><span class="es" lang="es">Trabajo reciente</span><span class="ca" lang="ca">Treball recent</span></h2>
+      <ul id="recent"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section class="view" id="research">
+  <div class="wrap">
+  <div class="block">
+    <h2><span class="en">Journal articles</span><span class="es" lang="es">Artículos</span><span class="ca" lang="ca">Articles</span></h2>
+    <!-- TO ADD AN ARTICLE: copy one block from <li> to </li>, paste it first and edit it -->
+    <ul class="list dated" id="articles">
+      <li>
+        <span class="year">2025</span>
+        <div>
+          <a class="title" href="https://journals.sagepub.com/doi/10.1177/00104140251414013">Winners’ Restraint or Affective Majoritarianism? Elections, Polarization and Political Support</a>
+          <span class="meta">Tomic, D., <strong>Ferrer, S.</strong>, Prada, E., and Hernández, E. <em>Comparative Political Studies</em>, 1–35.</span>
+          <button class="cite" type="button"><span class="en">Copy citation</span><span class="es" lang="es">Copiar cita</span><span class="ca" lang="ca">Copia la citació</span></button>
+        </div>
+      </li>
+      <li>
+        <span class="year">2025</span>
+        <div>
+          <a class="title" href="https://ejpr.onlinelibrary.wiley.com/doi/10.1111/1475-6765.70021">The Value of Liberal Democracy: Assessing Citizens’ Commitment to Democratic Principles</a>
+          <span class="meta"><strong>Ferrer, S.</strong>, Hernández, E., Prada, E., and Tomic, D. <em>European Journal of Political Research</em>, 1–21.</span>
+          <button class="cite" type="button"><span class="en">Copy citation</span><span class="es" lang="es">Copiar cita</span><span class="ca" lang="ca">Copia la citació</span></button>
+        </div>
+      </li>
+      <li>
+        <span class="year">2021</span>
+        <div>
+          <a class="title" href="https://journals.sagepub.com/doi/abs/10.1177/13540688211052450">Opposition fragmentation facilitates electoral accountability: Evidence from a survey experiment</a>
+          <span class="meta"><strong>Ferrer, S.</strong> <em>Party Politics</em>, 29(1), 112–124.</span>
+          <button class="cite" type="button"><span class="en">Copy citation</span><span class="es" lang="es">Copiar cita</span><span class="ca" lang="ca">Copia la citació</span></button>
+        </div>
+      </li>
+      <li>
+        <span class="year">2020</span>
+        <div>
+          <a class="title" href="https://www.tandfonline.com/doi/abs/10.1080/03003930.2019.1583560">Responsibility attribution for corruption scandals</a>
+          <span class="meta"><strong>Ferrer, S.</strong> <em>Local Government Studies</em>, 46(1), 22–43.</span>
+          <button class="cite" type="button"><span class="en">Copy citation</span><span class="es" lang="es">Copiar cita</span><span class="ca" lang="ca">Copia la citació</span></button>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="block">
+    <h2><span class="en">Working papers</span><span class="es" lang="es">Documentos de trabajo</span><span class="ca" lang="ca">Documents de treball</span></h2>
+    <ul class="list">
+      <li>
+        <a class="title" href="https://osf.io/egbf3/">The political consequences of polarization: Quasi-experimental evidence from runoff elections</a>
+      </li>
+      <li>
+        <span class="title">Volatile and Conditional Democrats: Citizens’ Commitment to Democratic Principles</span>
+        <span class="meta"><span class="en">With Damjan Tomic, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> and Enrique Prada. Draft available upon request.</span><span class="es" lang="es">Con Damjan Tomic, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> y Enrique Prada. Borrador disponible bajo petición.</span><span class="ca" lang="ca">Amb Damjan Tomic, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> i Enrique Prada. Esborrany disponible amb sol·licitud prèvia.</span></span>
+      </li>
+      <li>
+        <span class="title">A Delicate Balance: Citizens’ Selfish Views on the Equilibrium between Popular Sovereignty and the Rule of Law in Advanced Democracies</span>
+        <span class="meta"><span class="en">With <a href="https://enriquehernandez.eu/">Enrique Hernández</a>, Damjan Tomic and Enrique Prada.</span><span class="es" lang="es">Con <a href="https://enriquehernandez.eu/">Enrique Hernández</a>, Damjan Tomic y Enrique Prada.</span><span class="ca" lang="ca">Amb <a href="https://enriquehernandez.eu/">Enrique Hernández</a>, Damjan Tomic i Enrique Prada.</span></span>
+      </li>
+      <li>
+        <span class="title">The Boundaries of Dissent: Understanding Public Willingness to Curtail the Right to Protest</span>
+        <span class="meta"><span class="en">With Enrique Prada, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> and Damjan Tomic.</span><span class="es" lang="es">Con Enrique Prada, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> y Damjan Tomic.</span><span class="ca" lang="ca">Amb Enrique Prada, <a href="https://enriquehernandez.eu/">Enrique Hernández</a> i Damjan Tomic.</span></span>
+      </li>
+    </ul>
+  </div>
+  <div class="block">
+    <h2><span class="en">Ongoing research</span><span class="es" lang="es">Investigación en curso</span><span class="ca" lang="ca">Recerca en curs</span></h2>
+    <ul class="list">
+      <li>
+        <span class="title">Citizens at the crossroads: Unveiling preferences for Responsiveness and Responsibility through observational and experimental data</span>
+        <span class="meta"><span class="en">With <a href="https://enriquehernandez.eu/">Enrique Hernández</a> and Roberto Pannico.</span><span class="es" lang="es">Con <a href="https://enriquehernandez.eu/">Enrique Hernández</a> y Roberto Pannico.</span><span class="ca" lang="ca">Amb <a href="https://enriquehernandez.eu/">Enrique Hernández</a> i Roberto Pannico.</span></span>
+      </li>
+      <li>
+        <span class="title">The Party is Over: Exploring Public Support for Militant Democracy and Party Bans</span>
+        <span class="meta"><span class="en">With Enrique Prada and <a href="https://enriquehernandez.eu/">Enrique Hernández</a>.</span><span class="es" lang="es">Con Enrique Prada y <a href="https://enriquehernandez.eu/">Enrique Hernández</a>.</span><span class="ca" lang="ca">Amb Enrique Prada i <a href="https://enriquehernandez.eu/">Enrique Hernández</a>.</span></span>
+      </li>
+    </ul>
+  </div>
+  <div class="block">
+    <h2><span class="en">Dissertation</span><span class="es" lang="es">Tesis doctoral</span><span class="ca" lang="ca">Tesi doctoral</span></h2>
+    <ul class="list">
+      <li>
+        <a class="title" href="https://www.tesisenred.net/handle/10803/687218">How Changing Party Systems Shape the Functioning of Democracy</a>
+        <span class="meta"><span class="en">PhD thesis, University of Barcelona, 2022. Supervisors: <a href="https://www.falcogimeno.com/">Albert Falcó-Gimeno</a> and <a href="http://www.ub.edu/polexp/jordi-munoz/">Jordi Muñoz</a>.</span><span class="es" lang="es">Tesis doctoral, Universitat de Barcelona, 2022. Directores: <a href="https://www.falcogimeno.com/">Albert Falcó-Gimeno</a> y <a href="http://www.ub.edu/polexp/jordi-munoz/">Jordi Muñoz</a>.</span><span class="ca" lang="ca">Tesi doctoral, Universitat de Barcelona, 2022. Directors: <a href="https://www.falcogimeno.com/">Albert Falcó-Gimeno</a> i <a href="http://www.ub.edu/polexp/jordi-munoz/">Jordi Muñoz</a>.</span></span>
+      </li>
+    </ul>
+  </div>
+  <div class="block">
+    <h2><span class="en">Book review</span><span class="es" lang="es">Reseña</span><span class="ca" lang="ca">Ressenya</span></h2>
+    <ul class="list">
+      <li>
+        <a class="title" href="https://intellectdiscover.com/content/journals/10.1386/ijis.31.2.133_5">Why Minority Governments Work: Multilevel Territorial Politics in Spain, by Bonnie N. Field (2016)</a>
+        <span class="meta"><em>International Journal of Iberian Studies</em>, 31(2), 133–134.</span>
+      </li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<!-- ============ TEACHING ============ -->
+<section class="view" id="teaching">
+  <div class="wrap">
+  <div class="block">
+    <h2><span class="en">Autonomous University of Barcelona</span><span class="es" lang="es">Universitat Autònoma de Barcelona</span><span class="ca" lang="ca">Universitat Autònoma de Barcelona</span></h2>
+    <ul class="list courses">
+      <li><div><span class="title">Opinion and Electoral Studies</span><span class="meta">MA in Applied Social Research Techniques</span></div><span class="when"><span class="en">Since Fall 2022</span><span class="es" lang="es">Desde otoño de 2022</span><span class="ca" lang="ca">Des de la tardor de 2022</span></span></li>
+    </ul>
+  </div>
+  <div class="block">
+    <h2><span class="en">Open University of Catalonia</span><span class="es" lang="es">Universitat Oberta de Catalunya</span><span class="ca" lang="ca">Universitat Oberta de Catalunya</span></h2>
+    <ul class="list courses">
+      <li><div><span class="title">Politics &amp; Society</span><span class="meta">BAs in Political and Administrative Sciences, Law, Sociology and Criminology</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
+      <li><div><span class="title">Data Analysis</span><span class="meta">BA in International Relations</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
+      <li><div><span class="title">Research Design in International Relations</span><span class="meta">BA in International Relations</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
+      <li><div><span class="title">Statistical and Causal Inference</span><span class="meta">MA in Political Analysis and Governance</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
+      <li><div><span class="title">Data Visualization and Analysis</span><span class="meta">MA in Political Analysis and Governance</span></div><span class="when"><span class="en">Since Fall 2025</span><span class="es" lang="es">Desde otoño de 2025</span><span class="ca" lang="ca">Des de la tardor de 2025</span></span></li>
+      <li><div><span class="title">Comparative Politics (I)</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Spring 2025</span><span class="es" lang="es">Primavera de 2025</span><span class="ca" lang="ca">Primavera de 2025</span></span></li>
+      <li><div><span class="title">Master thesis supervision (x3)</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Since Fall 2024</span><span class="es" lang="es">Desde otoño de 2024</span><span class="ca" lang="ca">Des de la tardor de 2024</span></span></li>
+      <li><div><span class="title">Political Parties and Interest Groups</span><span class="meta">BA in Political and Administrative Sciences</span></div><span class="when"><span class="en">Fall 2024</span><span class="es" lang="es">Otoño de 2024</span><span class="ca" lang="ca">Tardor de 2024</span></span></li>
+      <li><div><span class="title">Institutions and Political Processes in Spain</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Fall 2024</span><span class="es" lang="es">Otoño de 2024</span><span class="ca" lang="ca">Tardor de 2024</span></span></li>
+      <li><div><span class="title">Comparative Politics (II)</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Fall 2024</span><span class="es" lang="es">Otoño de 2024</span><span class="ca" lang="ca">Tardor de 2024</span></span></li>
+      <li><div><span class="title">Quantitative Analysis Techniques</span><span class="meta">MA in Political Analysis</span></div><span class="when"><span class="en">Fall 2024</span><span class="es" lang="es">Otoño de 2024</span><span class="ca" lang="ca">Tardor de 2024</span></span></li>
+    </ul>
+  </div>
+  <div class="block">
+    <h2><span class="en">University of Barcelona</span><span class="es" lang="es">Universitat de Barcelona</span><span class="ca" lang="ca">Universitat de Barcelona</span></h2>
+    <ul class="list courses">
+      <li><div><span class="title">Regression V: Non-linear models</span><span class="meta">Postgraduate course on Data Analysis for Political Analysis and Public Management</span></div><span class="when"><span class="en">Spring 2023</span><span class="es" lang="es">Primavera de 2023</span><span class="ca" lang="ca">Primavera de 2023</span></span></li>
+      <li><div><span class="title">Electoral Analysis</span><span class="meta">BA in Political and Administrative Sciences</span></div><span class="when"><span class="en">Spring 2020–2022</span><span class="es" lang="es">Primavera de 2020–2022</span><span class="ca" lang="ca">Primavera de 2020–2022</span></span></li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<!-- ============ OUTREACH ============ -->
+<section class="view" id="outreach">
+  <div class="wrap">
+  <div class="block">
+    <h2><span class="en">Blogs and media</span><span class="es" lang="es">Blogs y medios</span><span class="ca" lang="ca">Blogs i mitjans</span></h2>
+    <ul class="list dated" id="pieces">
+      <li>
+        <span class="year">2026</span>
+        <div>
+          <a class="title" lang="es" href="https://www.eldiario.es/piedrasdepapel/aceptan-igual-democracia-ganan-pierden-elecciones_132_12889758.html">¿Aceptan igual la democracia quienes ganan y quienes pierden las elecciones?</a>
+          <span class="meta">Piedras de Papel, elDiario.es</span>
+        </div>
+      </li>
+      <li>
+        <span class="year">2025</span>
+        <div>
+          <a class="title" lang="es" href="https://www.eldiario.es/piedrasdepapel/ciudadanos-realmente-comprometidos-democracia_132_12048430.html">¿Están los ciudadanos realmente comprometidos con la democracia?</a>
+          <span class="meta">Piedras de Papel, elDiario.es</span>
+        </div>
+      </li>
+      <li>
+        <span class="year">2025</span>
+        <div>
+          <a class="title" lang="es" href="https://blogs.uoc.edu/edcp/es/ganadores-perdedores-elecciones-riesgo-democracia/">Ganadores y perdedores de las elecciones: ¿pueden suponer un riesgo para la democracia?</a>
+          <span class="meta"><span class="en">Law and Political Science Blog, Open University of Catalonia</span><span class="es" lang="es">Blog de Derecho y Ciencia Política, Universitat Oberta de Catalunya</span><span class="ca" lang="ca">Blog de Dret i Ciència Política, Universitat Oberta de Catalunya</span></span>
+        </div>
+      </li>
+      <li>
+        <span class="year">2025</span>
+        <div>
+          <a class="title" lang="ca" href="https://www.3cat.cat/3catinfo/lestrategia-de-la-crispacio-politica-tensio-descredit-i-desafeccio/noticia/3386565/">L’estratègia de la crispació política: tensió, descrèdit i desafecció</a>
+          <span class="meta">3CatInfo</span>
+        </div>
+      </li>
+      <li>
+        <span class="year">2022</span>
+        <div>
+          <a class="title" lang="es" href="https://www.eldiario.es/piedrasdepapel/polarizacion-elecciones-macron-le-pen-francia_132_8935165.html">La polarización en la segunda vuelta francesa puede ser un factor de estabilidad</a>
+          <span class="meta">Piedras de Papel, elDiario.es</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACT ============ -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2><span class="en">Contact</span><span class="es" lang="es">Contacto</span><span class="ca" lang="ca">Contacte</span></h2>
+        <a class="mail" href="mailto:sergi.ferrer.juan@uab.cat">sergi.ferrer.juan@uab.cat</a>
+        <!-- Add your UAB office here, in the three languages -->
+        <address><span class="en">Autonomous University of Barcelona</span><span class="es" lang="es">Universitat Autònoma de Barcelona</span><span class="ca" lang="ca">Universitat Autònoma de Barcelona</span></address>
+      </div>
+      <!-- To host the PDF here: upload cv.pdf to the repository and use href="cv.pdf" -->
+      <a class="pdf" href="https://drive.google.com/file/d/1Qg4JwLA2kkcfK7DWGcnSQhGNLJsy8Yw-/view?usp=sharing"><span class="en">Open my CV (PDF)</span><span class="es" lang="es">Ver mi CV (PDF)</span><span class="ca" lang="ca">Obre el meu CV (PDF)</span></a>
+    </div>
+    <div class="foot">
+      <span>© Sergi Ferrer</span>
+      <a href="https://scholar.google.es/citations?user=WBlaMsYAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0000-0002-8387-2060">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Sergi-Ferrer-4">ResearchGate</a>
+      <a href="https://bsky.app/profile/sergiferrer.bsky.social">Bluesky</a>
+      <a href="https://www.linkedin.com/in/sergiferrer7/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  root.classList.add('js');
+  var views = ['about', 'research', 'teaching', 'outreach'];
+  var heading = document.getElementById('heading'), role = document.getElementById('role');
+  var home = heading.innerHTML;
+  var links = [].slice.call(document.querySelectorAll('.bar nav a'));
+
+  /* Shows one section at a time; the address (#research...) can be shared */
+  function show(id, scroll) {
+    var v = views.indexOf(id) < 0 ? 'about' : id, link;
+    body.setAttribute('data-view', v);
+    views.forEach(function (x) { document.getElementById(x).classList.toggle('on', x === v); });
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + v) { a.setAttribute('aria-current', 'page'); link = a; }
+      else a.removeAttribute('aria-current');
+    });
+    heading.innerHTML = v === 'about' ? home : link.innerHTML;
+    role.hidden = v !== 'about';
+    if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function route() {
+    var id = location.hash.slice(1);
+    if (id === 'contact') { document.getElementById('contact').scrollIntoView(); return; }
+    show(id, true);
+  }
+  addEventListener('hashchange', route);
+  /* Clicking the section you are already in returns to the top */
+  document.querySelectorAll('.bar a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+    });
+  });
+
+  /* Languages */
+  var buttons = [].slice.call(document.querySelectorAll('.langs button'));
+  function setLang(l) {
+    root.lang = l;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang'); setLang(l);
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    });
+  });
+  try { var saved = localStorage.getItem('lang'); if (saved === 'es' || saved === 'ca') setLang(saved); } catch (e) {}
+
+  /* Recent work: the first three journal articles */
+  var recent = document.getElementById('recent');
+  [].slice.call(document.querySelectorAll('#articles li')).slice(0, 3)
+    .forEach(function (li) { recent.appendChild(li.cloneNode(true)); });
+  document.querySelector('.recent').hidden = false;
+
+  /* Copy citation */
+  document.querySelectorAll('#articles .cite').forEach(function (b) {
+    var label = b.innerHTML;
+    b.addEventListener('click', function () {
+      var li = b.closest('li'), t = li.querySelector('.title'), m = li.querySelector('.meta');
+      var journal = m.querySelector('em'), text = m.textContent.trim();
+      var at = text.indexOf(journal.textContent);
+      var cite = text.slice(0, at).trim() + ' (' + li.querySelector('.year').textContent + '). ' +
+        t.textContent + (/[?!.]$/.test(t.textContent) ? ' ' : '. ') + text.slice(at) + ' ' + t.href;
+      function done(ok) {
+        var msg = { en: ['Citation copied', 'Could not copy'], es: ['Cita copiada', 'No se pudo copiar'], ca: ['Citació copiada', 'No s’ha pogut copiar'] };
+        b.textContent = msg[root.lang][ok ? 0 : 1];
+        setTimeout(function () { b.innerHTML = label; }, 1800);
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(cite).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+  });
+
+  show(location.hash.slice(1), false);
+  if (location.hash === '#contact') route();
+})();
+</script>
+</body>
+</html>
